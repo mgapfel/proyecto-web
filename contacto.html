@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto · Mathias Gabriel Apfel</title>
+  <meta name="description" content="Formulario de contacto para escribir a Mathias Gabriel Apfel.">
+  <meta name="author" content="Mathias Gabriel Apfel">
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Hoja de estilos externa compartida por todas las páginas -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Se carga en el head para aplicar el tema guardado antes de pintar la página -->
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <!-- Enlace para usuarios de teclado: salta directamente al contenido -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== CABECERA Y NAVEGACIÓN ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">&lt;mathias<span>.apfel</span>/&gt;</a>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☀ Claro</button>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+  <div class="page">
+    <div class="container layout">
+      <main id="contenido">
+        <h1 class="page-title">Contacto</h1>
+        <p class="page-intro">¿Tienes una oferta de empleo, unas prácticas o una pregunta sobre algún proyecto? Rellena el formulario.</p>
+
+        <!-- Aviso obligatorio: la validación HTML5 no envía el mensaje -->
+        <p class="notice" role="note"><strong>Formulario demostrativo.</strong> Los datos se validan en el navegador,
+        pero el envío real no está configurado. Para contactar de verdad, escribe a
+        <a href="mailto:mathias.g.apfel@gmail.com">mathias.g.apfel@gmail.com</a>.</p>
+
+        <section aria-labelledby="titulo-form">
+          <h2 id="titulo-form">Envíame un mensaje</h2>
+          <p class="hint">Los campos marcados con <span class="req">*</span> son obligatorios.</p>
+
+          <form class="contact-form" id="form-contacto" action="#" method="post">
+            <div class="form-row">
+              <div class="field">
+                <label for="nombre">Nombre y apellidos <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="60"
+                       pattern="[A-Za-zÀ-ÿ\s]+" autocomplete="name" placeholder="Ej.: Laura García Pons"
+                       aria-describedby="nombre-hint">
+                <span class="hint" id="nombre-hint">Solo letras y espacios, entre 3 y 60 caracteres.</span>
+                <span class="error-msg">Escribe tu nombre usando solo letras (mínimo 3).</span>
+              </div>
+              <div class="field">
+                <label for="email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" required maxlength="100"
+                       autocomplete="email" placeholder="nombre@ejemplo.com" aria-describedby="email-hint">
+                <span class="hint" id="email-hint">Formato: nombre@dominio.com</span>
+                <span class="error-msg">Introduce una dirección de correo válida.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="telefono">Teléfono (opcional)</label>
+                <input type="tel" id="telefono" name="telefono" pattern="[6-9][0-9]{8}" maxlength="9"
+                       autocomplete="tel" placeholder="612345678" aria-describedby="telefono-hint">
+                <span class="hint" id="telefono-hint">9 cifras, sin espacios.</span>
+                <span class="error-msg">El teléfono debe tener 9 cifras y empezar por 6, 7, 8 o 9.</span>
+              </div>
+              <div class="field">
+                <label for="motivo">Motivo <span class="req" aria-hidden="true">*</span></label>
+                <select id="motivo" name="motivo" required>
+                  <option value="">— Elige una opción —</option>
+                  <option value="empleo">Oferta de empleo</option>
+                  <option value="practicas">Prácticas</option>
+                  <option value="proyecto">Pregunta sobre un proyecto</option>
+                  <option value="otro">Otro</option>
+                </select>
+                <span class="error-msg">Elige un motivo.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="asunto">Asunto <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="asunto" name="asunto" required minlength="5" maxlength="80"
+                     placeholder="Ej.: Oferta de desarrollador junior" aria-describedby="asunto-hint">
+              <span class="hint" id="asunto-hint">Entre 5 y 80 caracteres.</span>
+              <span class="error-msg">El asunto debe tener al menos 5 caracteres.</span>
+            </div>
+
+            <div class="field">
+              <label for="mensaje">Mensaje <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="mensaje" name="mensaje" required minlength="20" maxlength="1000"
+                        placeholder="Escribe aquí tu mensaje…" aria-describedby="mensaje-hint"></textarea>
+              <span class="hint" id="mensaje-hint">Entre 20 y 1000 caracteres.</span>
+              <span class="error-msg">El mensaje debe tener al menos 20 caracteres.</span>
+            </div>
+
+            <div class="check">
+              <input type="checkbox" id="privacidad" name="privacidad" required>
+              <label for="privacidad">Acepto que mis datos se usen solo para responder a este mensaje. <span class="req" aria-hidden="true">*</span></label>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+              <button class="btn" type="reset">Borrar</button>
+            </div>
+            <p class="form-result" id="form-resultado" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </main>
+
+        <aside aria-label="Datos de contacto">
+          <div class="aside-box">
+            <h2>Disponibilidad</h2>
+            <p class="status">Abierto a puestos junior</p>
+            <p class="muted">Backend, bases de datos y desarrollo multiplataforma.</p>
+          </div>
+          <div class="aside-box">
+            <h2>Contacto</h2>
+            <ul>
+              <li>📍 Santa Margarida i els Monjos (Barcelona)</li>
+              <li>✉ <a href="mailto:mathias.g.apfel@gmail.com">mathias.g.apfel@gmail.com</a></li>
+              <li>in <a href="https://www.linkedin.com/in/mathias-apfel-1b9853333" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li>&lt;/&gt; <a href="https://github.com/mgapfel" target="_blank" rel="noopener">github.com/mgapfel</a></li>
+            </ul>
+          </div>
+        </aside>
+    </div>
+  </div>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <p><strong class="mono">Mathias Gabriel Apfel</strong></p>
+        <p>Desarrollador junior · Estudiante de DAM en el Institut Eugeni d'Ors</p>
+        <p>© <span class="year">2026</span> · Proyecto Web del módulo M0373</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <ul class="footer-links">
+        <li><a href="https://github.com/mgapfel" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mathias-apfel-1b9853333" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:mathias.g.apfel@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

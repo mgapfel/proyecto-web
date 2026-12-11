@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre mí · Mathias Gabriel Apfel</title>
+  <meta name="description" content="Perfil, experiencia, formación y competencias de Mathias Gabriel Apfel.">
+  <meta name="author" content="Mathias Gabriel Apfel">
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Hoja de estilos externa compartida por todas las páginas -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Se carga en el head para aplicar el tema guardado antes de pintar la página -->
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <!-- Enlace para usuarios de teclado: salta directamente al contenido -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== CABECERA Y NAVEGACIÓN ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">&lt;mathias<span>.apfel</span>/&gt;</a>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html" aria-current="page">Sobre mí</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☀ Claro</button>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+  <div class="page">
+    <div class="container layout">
+      <main id="contenido">
+        <h1 class="page-title">Sobre mí</h1>
+        <p class="page-intro">Perfil profesional, experiencia laboral, formación y competencias.</p>
+
+        <section aria-labelledby="titulo-perfil">
+          <h2 id="titulo-perfil">Perfil</h2>
+          <p>Soy estudiante de segundo curso del CFGS de Desarrollo de Aplicaciones Multiplataforma y actualmente hago
+          prácticas como tester de integraciones web. Me interesa especialmente el desarrollo backend y las bases de datos.</p>
+          <p>Antes de dedicarme a la programación trabajé varios años en logística y atención al cliente. Esa experiencia
+          me ha dado organización, autonomía y capacidad para resolver problemas bajo presión, algo que aplico ahora al desarrollo.</p>
+        </section>
+
+        <section aria-labelledby="titulo-experiencia">
+          <h2 id="titulo-experiencia">Experiencia</h2>
+          <ol class="timeline">
+            <li>
+              <article>
+                <h3>Tester de integraciones web · Gestinet Talent &amp; IT Services</h3>
+                <p class="meta">Prácticas · oct. 2026 – actualidad</p>
+                <ul class="list">
+                  <li>Pruebas funcionales de un plugin de WordPress (Elementor) en desarrollo.</li>
+                  <li>Redacción de informes de errores y propuestas de mejora para el equipo.</li>
+                  <li>Propuestas de reorganización del flujo y la interfaz del plugin con draw.io.</li>
+                  <li>Tareas de SEO, GEO y AEO con apoyo de herramientas de IA.</li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Mozo de almacén · ID Logistics</h3>
+                <p class="meta">Logística</p>
+                <p>Registro de paquetes mediante escáner y control de inventario en Excel.</p>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Mozo de almacén · Privalia</h3>
+                <p class="meta">Logística</p>
+                <p>Movimiento y preparación de material en almacén.</p>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Cajero · Caprabo</h3>
+                <p class="meta">Supermercado</p>
+                <p>Atención al cliente, cobro en caja y reposición.</p>
+              </article>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="titulo-formacion">
+          <h2 id="titulo-formacion">Formación</h2>
+          <ol class="timeline">
+            <li>
+              <h3>CFGS Desarrollo de Aplicaciones Multiplataforma</h3>
+              <p class="meta">Institut Eugeni d'Ors · Vilafranca del Penedès · 2025 – actualidad</p>
+              <p>Programación (Java y Python), bases de datos, desarrollo de interfaces, programación multimedia y dispositivos móviles.</p>
+            </li>
+            <li>
+              <h3>Bachillerato Humanístico</h3>
+              <p class="meta">IES El Foix</p>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="titulo-competencias">
+          <h2 id="titulo-competencias">Competencias</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>Técnicas</h3>
+              <p class="meta">lenguajes · bases de datos · herramientas</p>
+              <ul class="list">
+                <li><strong>Java:</strong> POO, colecciones, JavaFX y Android.</li>
+                <li><strong>SQL y PL/SQL:</strong> Oracle y PostgreSQL; procedimientos, triggers y cursores.</li>
+                <li><strong>Python:</strong> tratamiento de ficheros de texto, CSV y Excel.</li>
+                <li><strong>MongoDB:</strong> modelado de documentos y consultas.</li>
+                <li><strong>Web:</strong> PHP, HTML, CSS y JavaScript; WordPress.</li>
+                <li><strong>Herramientas:</strong> Git, GitHub, Android Studio, draw.io.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Personales</h3>
+              <p class="meta">soft skills</p>
+              <ul class="list">
+                <li>Autonomía y proactividad</li>
+                <li>Resolución de problemas bajo presión</li>
+                <li>Trabajo en equipo</li>
+                <li>Organización y cumplimiento de plazos</li>
+                <li>Aprendizaje autodidacta</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <aside aria-label="Datos rápidos">
+        <div class="aside-box">
+          <h2>Idiomas</h2>
+          <ul class="tags">
+            <li class="tag">Español · C1</li>
+            <li class="tag">Catalán · C1</li>
+            <li class="tag">Inglés · B2</li>
+          </ul>
+        </div>
+        <div class="aside-box">
+          <h2>En breve</h2>
+          <ul>
+            <li>📍 Santa Margarida i els Monjos</li>
+            <li>🎓 2.º de DAM</li>
+            <li>💼 En prácticas</li>
+          </ul>
+        </div>
+        <div class="aside-box">
+          <h2>Más</h2>
+          <p><a href="https://mgapfel.github.io/mgapfel.io/" target="_blank" rel="noopener">Currículum en una página</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <p><strong class="mono">Mathias Gabriel Apfel</strong></p>
+        <p>Desarrollador junior · Estudiante de DAM en el Institut Eugeni d'Ors</p>
+        <p>© <span class="year">2026</span> · Proyecto Web del módulo M0373</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <ul class="footer-links">
+        <li><a href="https://github.com/mgapfel" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mathias-apfel-1b9853333" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:mathias.g.apfel@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

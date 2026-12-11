@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio · Mathias Gabriel Apfel</title>
+  <meta name="description" content="Portafolio de Mathias Gabriel Apfel, desarrollador junior (Java, SQL, bases de datos). Estudiante de DAM en Vilafranca del Penedès.">
+  <meta name="author" content="Mathias Gabriel Apfel">
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Hoja de estilos externa compartida por todas las páginas -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Se carga en el head para aplicar el tema guardado antes de pintar la página -->
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <!-- Enlace para usuarios de teclado: salta directamente al contenido -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== CABECERA Y NAVEGACIÓN ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">&lt;mathias<span>.apfel</span>/&gt;</a>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☀ Claro</button>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+  <div class="page">
+    <main id="contenido" class="container">
+
+      <!-- Presentación: texto a la izquierda, bloque de código a la derecha (Flexbox) -->
+      <section class="hero" aria-labelledby="titulo-portada">
+        <div class="hero-text">
+          <p class="mono muted">Hola, soy</p>
+          <h1 id="titulo-portada">Mathias Gabriel Apfel</h1>
+          <p class="hero-role">&gt; Desarrollador junior · Java · SQL · Bases de datos</p>
+          <p>Estudiante de segundo curso de Desarrollo de Aplicaciones Multiplataforma (DAM).
+          Me interesa sobre todo el desarrollo backend y las bases de datos, y aprendo construyendo proyectos propios.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="proyectos.html">Ver proyectos</a>
+            <a class="btn" href="contacto.html">Contactar</a>
+          </div>
+        </div>
+
+        <!-- Elemento decorativo: presentación escrita como una clase Java -->
+        <div class="editor" aria-hidden="true">
+          <div class="editor-bar">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="editor-file">Candidato.java</span>
+          </div>
+<pre><span class="kw">public class</span> <span class="ty">Candidato</span> {
+  <span class="ty">String</span> nombre = <span class="st">"Mathias Apfel"</span>;
+  <span class="ty">String</span>[] stack = {
+    <span class="st">"Java"</span>, <span class="st">"SQL"</span>, <span class="st">"PL/SQL"</span>,
+    <span class="st">"Python"</span>, <span class="st">"PHP"</span> };
+  <span class="kw">boolean</span> disponible = <span class="kw">true</span>;
+  <span class="cm">// abierto a puestos junior</span>
+}</pre>
+        </div>
+      </section>
+
+      <!-- Accesos a las demás secciones del sitio -->
+      <section aria-labelledby="titulo-secciones">
+        <h2 id="titulo-secciones">Qué encontrarás aquí</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Sobre mí</h3>
+            <p class="meta">perfil · experiencia · formación</p>
+            <p>Mi trayectoria: del almacén y la logística al desarrollo de software, y lo que estoy estudiando ahora.</p>
+            <a class="card-link" href="sobre-mi.html">→ Conocerme</a>
+          </article>
+          <article class="card">
+            <h3>Proyectos</h3>
+            <p class="meta">android · java · bases de datos</p>
+            <p>Aplicaciones que he desarrollado en clase y por mi cuenta, con las tecnologías que usa cada una.</p>
+            <a class="card-link" href="proyectos.html">→ Ver proyectos</a>
+          </article>
+          <article class="card">
+            <h3>Galería</h3>
+            <p class="meta">capturas · interfaces</p>
+            <p>Imágenes de los proyectos para ver de un vistazo cómo son sus interfaces.</p>
+            <a class="card-link" href="galeria.html">→ Abrir galería</a>
+          </article>
+          <article class="card">
+            <h3>Contacto</h3>
+            <p class="meta">formulario · enlaces</p>
+            <p>¿Tienes una oferta, unas prácticas o una pregunta? Escríbeme desde el formulario.</p>
+            <a class="card-link" href="contacto.html">→ Escribirme</a>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-ahora">
+        <h2 id="titulo-ahora">Ahora mismo</h2>
+        <ul class="list">
+          <li>Cursando 2.º de DAM en el <a href="https://www.ies-eugeni.cat/" target="_blank" rel="noopener">Institut Eugeni d'Ors</a> (Vilafranca del Penedès).</li>
+          <li>En prácticas como tester de integraciones web en Gestinet Talent &amp; IT Services.</li>
+          <li>Preparando la certificación Oracle Database SQL (1Z0-071).</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <p><strong class="mono">Mathias Gabriel Apfel</strong></p>
+        <p>Desarrollador junior · Estudiante de DAM en el Institut Eugeni d'Ors</p>
+        <p>© <span class="year">2026</span> · Proyecto Web del módulo M0373</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <ul class="footer-links">
+        <li><a href="https://github.com/mgapfel" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mathias-apfel-1b9853333" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:mathias.g.apfel@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería · Mathias Gabriel Apfel</title>
+  <meta name="description" content="Galería de imágenes de los proyectos de Mathias Gabriel Apfel.">
+  <meta name="author" content="Mathias Gabriel Apfel">
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Hoja de estilos externa compartida por todas las páginas -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Se carga en el head para aplicar el tema guardado antes de pintar la página -->
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <!-- Enlace para usuarios de teclado: salta directamente al contenido -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== CABECERA Y NAVEGACIÓN ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">&lt;mathias<span>.apfel</span>/&gt;</a>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="galeria.html" aria-current="page">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☀ Claro</button>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+  <div class="page">
+    <main id="contenido" class="container">
+      <h1 class="page-title">Galería</h1>
+      <p class="page-intro">Imágenes de mis proyectos. Pasa el ratón (o navega con el tabulador) por una imagen para ver su descripción
+      y haz clic para verla ampliada.</p>
+
+      <!-- Galería con Flexbox: 3 columnas en escritorio, 2 en tableta y 1 en móvil -->
+      <section aria-labelledby="titulo-galeria">
+        <h2 id="titulo-galeria">Proyectos en imágenes</h2>
+        <div class="gallery">
+          <figure class="gallery-item">
+            <img src="imagenes/agenda-contactos.svg" alt="Pantalla de la agenda de contactos en un móvil, con la lista de contactos guardados" width="800" height="600" loading="lazy">
+            <button class="gallery-open" type="button" aria-label="Ampliar imagen: Agenda de contactos"></button>
+            <figcaption><strong>Agenda de contactos</strong><span>Android · SQLite</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="imagenes/calculadora-android.svg" alt="Pantalla de la calculadora Android con el resultado y el teclado numérico" width="800" height="600" loading="lazy">
+            <button class="gallery-open" type="button" aria-label="Ampliar imagen: Calculadora Android"></button>
+            <figcaption><strong>Calculadora Android</strong><span>Android · Java</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="imagenes/pantanos-catalunya.svg" alt="Gráfico de barras con la evolución de las reservas de los embalses de Cataluña" width="800" height="600" loading="lazy">
+            <button class="gallery-open" type="button" aria-label="Ampliar imagen: PantanosCatalunya"></button>
+            <figcaption><strong>PantanosCatalunya</strong><span>Java · MongoDB · JFreeChart</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="imagenes/tutormatch.svg" alt="Ventana de TutorMatch con fichas de tutores organizadas en dos filas" width="800" height="600" loading="lazy">
+            <button class="gallery-open" type="button" aria-label="Ampliar imagen: TutorMatch"></button>
+            <figcaption><strong>TutorMatch</strong><span>JavaFX · PostgreSQL</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="imagenes/rover-raspberry-pi.svg" alt="Robot de cuatro ruedas con una cámara montada encima, controlado por una Raspberry Pi" width="800" height="600" loading="lazy">
+            <button class="gallery-open" type="button" aria-label="Ampliar imagen: Rover Raspberry Pi"></button>
+            <figcaption><strong>Rover Raspberry Pi</strong><span>Python · Flask</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="imagenes/portafolio-web.svg" alt="Editor de código con las líneas de HTML y CSS de este portafolio" width="800" height="600" loading="lazy">
+            <button class="gallery-open" type="button" aria-label="Ampliar imagen: Portafolio web"></button>
+            <figcaption><strong>Portafolio web</strong><span>HTML5 · CSS3 · JavaScript</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Visor de imagen ampliada: se abre con JavaScript (dialog.showModal) y se cierra con Esc -->
+      <dialog class="lightbox" id="visor">
+        <img src="imagenes/portafolio-web.svg" alt="">
+        <div class="lightbox-bar">
+          <p class="lightbox-text"></p>
+          <button class="btn lightbox-close" type="button">Cerrar ✕</button>
+        </div>
+      </dialog>
+    </main>
+  </div>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <p><strong class="mono">Mathias Gabriel Apfel</strong></p>
+        <p>Desarrollador junior · Estudiante de DAM en el Institut Eugeni d'Ors</p>
+        <p>© <span class="year">2026</span> · Proyecto Web del módulo M0373</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <ul class="footer-links">
+        <li><a href="https://github.com/mgapfel" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mathias-apfel-1b9853333" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:mathias.g.apfel@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

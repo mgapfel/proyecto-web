@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos · Mathias Gabriel Apfel</title>
+  <meta name="description" content="Proyectos de Mathias Gabriel Apfel: aplicaciones Android, Java con bases de datos y aplicaciones web.">
+  <meta name="author" content="Mathias Gabriel Apfel">
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Hoja de estilos externa compartida por todas las páginas -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Se carga en el head para aplicar el tema guardado antes de pintar la página -->
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <!-- Enlace para usuarios de teclado: salta directamente al contenido -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== CABECERA Y NAVEGACIÓN ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">&lt;mathias<span>.apfel</span>/&gt;</a>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="proyectos.html" aria-current="page">Proyectos</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☀ Claro</button>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+  <div class="page">
+    <div class="container layout">
+      <main id="contenido">
+        <h1 class="page-title">Proyectos</h1>
+        <p class="page-intro">Aplicaciones desarrolladas durante el ciclo de DAM y proyectos personales.
+        Al final de la página tienes una tabla con las tecnologías de cada uno.</p>
+
+        <section aria-labelledby="titulo-lista">
+          <h2 id="titulo-lista">Lista de proyectos</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>Agenda de contactos</h3>
+              <p class="meta">Android Studio · Java · SQLite</p>
+              <p>App Android con CRUD completo sobre SQLite: alta, búsqueda, edición y borrado de contactos,
+              y búsqueda por apellidos con navegación entre resultados.</p>
+              <ul class="tags"><li class="tag">móvil</li><li class="tag">sqlite</li><li class="tag">crud</li></ul>
+              <a class="card-link" href="https://github.com/mgapfel/Gestor_datos" target="_blank" rel="noopener">→ Ver código en GitHub</a>
+            </article>
+
+            <article class="card">
+              <h3>Calculadora Android</h3>
+              <p class="meta">Android Studio · Java</p>
+              <p>Aplicación móvil de calculadora con interfaz propia, desarrollada durante el ciclo.</p>
+              <ul class="tags"><li class="tag">móvil</li><li class="tag">interfaces</li></ul>
+              <a class="card-link" href="https://github.com/mgapfel/android-calculator" target="_blank" rel="noopener">→ Ver código en GitHub</a>
+            </article>
+
+            <article class="card">
+              <h3>PantanosCatalunya</h3>
+              <p class="meta">Java · MongoDB · JFreeChart</p>
+              <p>Aplicación de escritorio que consulta datos de los embalses de Cataluña guardados en MongoDB
+              y los representa en gráficos con JFreeChart.</p>
+              <ul class="tags"><li class="tag">nosql</li><li class="tag">gráficos</li></ul>
+            </article>
+
+            <article class="card">
+              <h3>TutorMatch</h3>
+              <p class="meta">JavaFX · PostgreSQL</p>
+              <p>Aplicación de escritorio con interfaz JavaFX y base de datos PostgreSQL.</p>
+              <ul class="tags"><li class="tag">javafx</li><li class="tag">sql</li></ul>
+            </article>
+
+            <article class="card">
+              <h3>Control de un rover con Raspberry Pi</h3>
+              <p class="meta">Python · Flask · HTML</p>
+              <p>Sistema de control para un robot con ruedas: servidor Flask en la Raspberry Pi,
+              vídeo en directo de la cámara e interfaz web para manejarlo.</p>
+              <ul class="tags"><li class="tag">hardware</li><li class="tag">web</li></ul>
+            </article>
+
+            <article class="card">
+              <h3>Este portafolio</h3>
+              <p class="meta">HTML5 · CSS3 · JavaScript</p>
+              <p>Sitio web estático de cinco páginas con Flexbox, diseño adaptable, galería, formulario validado y tema claro/oscuro.</p>
+              <ul class="tags"><li class="tag">web</li><li class="tag">responsive</li></ul>
+              <a class="card-link" href="https://github.com/mgapfel/proyecto-web" target="_blank" rel="noopener">→ Ver código en GitHub</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Tabla de tecnologías: el contenedor .table-wrap permite el desplazamiento horizontal en pantallas pequeñas -->
+        <section aria-labelledby="titulo-tabla">
+          <h2 id="titulo-tabla">Tecnologías por proyecto</h2>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="titulo-tabla">
+            <table class="tech-table">
+              <caption>Resumen de las tecnologías utilizadas en cada proyecto.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Proyecto</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Lenguaje</th>
+                  <th scope="col">Datos</th>
+                  <th scope="col">Interfaz</th>
+                  <th scope="col">Contexto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Agenda de contactos</th>
+                  <td>App móvil</td>
+                  <td>Java</td>
+                  <td>SQLite</td>
+                  <td>Android</td>
+                  <td><span class="badge badge-done">DAM</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Calculadora Android</th>
+                  <td>App móvil</td>
+                  <td>Java</td>
+                  <td>—</td>
+                  <td>Android</td>
+                  <td><span class="badge badge-done">DAM</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">PantanosCatalunya</th>
+                  <td>Escritorio</td>
+                  <td>Java</td>
+                  <td>MongoDB</td>
+                  <td>JFreeChart</td>
+                  <td><span class="badge badge-done">DAM</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">TutorMatch</th>
+                  <td>Escritorio</td>
+                  <td>Java</td>
+                  <td>PostgreSQL</td>
+                  <td>JavaFX</td>
+                  <td><span class="badge badge-done">DAM</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Rover Raspberry Pi</th>
+                  <td>Robótica</td>
+                  <td>Python</td>
+                  <td>—</td>
+                  <td>Web (Flask)</td>
+                  <td><span class="badge badge-wip">Personal</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Este portafolio</th>
+                  <td>Web estática</td>
+                  <td>HTML, CSS, JS</td>
+                  <td>localStorage</td>
+                  <td>Navegador</td>
+                  <td><span class="badge badge-done">DAM</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <aside aria-label="Más sobre mis proyectos">
+        <div class="aside-box">
+          <h2>En GitHub</h2>
+          <p>Todo mi código público está en <a href="https://github.com/mgapfel" target="_blank" rel="noopener">github.com/mgapfel</a>.</p>
+        </div>
+        <div class="aside-box">
+          <h2>Ver imágenes</h2>
+          <p>Las capturas de estos proyectos están en la <a href="galeria.html">galería</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <p><strong class="mono">Mathias Gabriel Apfel</strong></p>
+        <p>Desarrollador junior · Estudiante de DAM en el Institut Eugeni d'Ors</p>
+        <p>© <span class="year">2026</span> · Proyecto Web del módulo M0373</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <ul class="footer-links">
+        <li><a href="https://github.com/mgapfel" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mathias-apfel-1b9853333" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:mathias.g.apfel@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

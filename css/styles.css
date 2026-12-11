@@ -1,0 +1,996 @@
+/* =====================================================================
+   Proyecto Web · Portafolio de Mathias Gabriel Apfel
+   Hoja de estilos única, compartida por todas las páginas.
+   Índice:
+     1. Variables y tema (oscuro por defecto, claro opcional)
+     2. Reset y estilos base
+     3. Accesibilidad (enlace "saltar al contenido", foco)
+     4. Layout general: cabecera, navegación, contenido, pie
+     5. Componentes: botones, tarjetas, etiquetas, línea de tiempo
+     6. Portada (hero)
+     7. Galería de imágenes
+     8. Tabla
+     9. Formulario de contacto
+    10. Media queries (tableta 768px y móvil 480px)
+   ===================================================================== */
+
+/* ---------- 1. Variables y tema ---------- */
+:root {
+  --bg: #0f1419;
+  --panel: #161c23;
+  --panel-2: #12181e;
+  --line: #252d37;
+  --text: #d9dee4;
+  --muted: #8a96a3;
+  --accent: #4fd1a5;
+  --accent-2: #f0b35a;
+  --error: #ff6b6b;
+  --kw: #c792ea;
+  --str: #a5d6a7;
+  /* Colores semitransparentes (sombras de foco, filas de la tabla) */
+  --accent-glow: rgba(79, 209, 165, 0.3);
+  --error-glow: rgba(255, 107, 107, 0.25);
+  --row-alt: rgba(22, 28, 35, 0.6);
+  --row-hover: rgba(79, 209, 165, 0.12);
+  --font-text: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius: 10px;
+  --max-width: 1080px;
+}
+
+/* Tema claro: se activa con el botón del menú (js/main.js) */
+[data-theme="light"] {
+  --bg: #f5f7f9;
+  --panel: #ffffff;
+  --panel-2: #eef1f4;
+  --line: #d5dbe1;
+  --text: #1b232c;
+  --muted: #56616d;
+  --accent: #1f7a63;
+  --accent-2: #9a5b00;
+  --error: #c0392b;
+  --kw: #7b3fb3;
+  --str: #2e7d32;
+  --accent-glow: rgba(31, 122, 99, 0.25);
+  --error-glow: rgba(192, 57, 43, 0.2);
+  --row-alt: rgba(238, 241, 244, 0.8);
+  --row-hover: rgba(31, 122, 99, 0.1);
+}
+
+/* ---------- 2. Reset y estilos base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.6;
+  /* Flexbox vertical: el pie queda abajo aunque haya poco contenido */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.4rem;
+}
+
+/* Títulos de sección con línea decorativa a la derecha */
+h2 {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+p + p {
+  margin-top: 0.75rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- 3. Accesibilidad ---------- */
+/* Enlace para saltar el menú con el teclado: solo visible al recibir el foco */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Contorno visible para cualquier elemento enfocado con el teclado */
+:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* ---------- 4. Layout general ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Cabecera fija arriba con logo, menú y botón de tema */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+/* Menú de navegación horizontal (Flexbox) */
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  background: var(--panel);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Página actual (marcada con aria-current="page" en el HTML) */
+.main-nav a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--panel);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botones del menú móvil y del tema */
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  font: 600 0.85rem var(--font-mono);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* El botón hamburguesa solo se muestra en móvil (ver media queries) */
+.menu-toggle {
+  display: none;
+}
+
+/* Contenido principal + barra lateral con Flexbox */
+.page {
+  flex: 1;
+  padding: 3rem 0 4rem;
+}
+
+.layout {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+.layout > main {
+  flex: 1 1 0;
+  min-width: 0; /* evita que tablas o código anchos desborden la columna */
+}
+
+.layout > aside {
+  flex: 0 0 280px;
+  position: sticky;
+  top: 90px;
+}
+
+main section + section {
+  margin-top: 3rem;
+}
+
+.page-title {
+  margin-bottom: 0.5rem;
+}
+
+.page-intro {
+  color: var(--muted);
+  max-width: 65ch;
+  margin-bottom: 2.5rem;
+}
+
+/* Pie de página */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--panel-2);
+  padding: 2rem 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- 5. Componentes ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font: 600 0.9rem var(--font-mono);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Rejilla de tarjetas con Flexbox: se ajusta sola al ancho disponible */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card {
+  flex: 1 1 280px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.card p {
+  font-size: 0.95rem;
+}
+
+/* El enlace de la tarjeta siempre queda abajo */
+.card .card-link {
+  margin-top: auto;
+  padding-top: 1rem;
+  font: 600 0.85rem var(--font-mono);
+}
+
+.meta {
+  font: 0.82rem var(--font-mono);
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.tag {
+  font: 500 0.75rem var(--font-mono);
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.list {
+  padding-left: 1.2rem;
+}
+
+.list li + li {
+  margin-top: 0.3rem;
+}
+
+/* Línea de tiempo (experiencia y formación) */
+.timeline {
+  list-style: none;
+  border-left: 2px solid var(--line);
+  padding-left: 1.4rem;
+}
+
+.timeline > li {
+  position: relative;
+}
+
+.timeline > li + li {
+  margin-top: 1.5rem;
+}
+
+/* Punto de cada elemento creado con un pseudoelemento */
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.4rem - 7px);
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+/* Barra lateral */
+.aside-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  font-size: 0.92rem;
+}
+
+.aside-box + .aside-box {
+  margin-top: 1rem;
+}
+
+.aside-box h2 {
+  font-size: 0.8rem;
+}
+
+.aside-box ul {
+  list-style: none;
+}
+
+.aside-box li + li {
+  margin-top: 0.5rem;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+.status::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+/* ---------- 6. Portada (hero) ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.hero-text {
+  flex: 1 1 0;
+}
+
+.hero-role {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  margin: 0.5rem 0 1rem;
+}
+
+.hero-text p {
+  max-width: 55ch;
+}
+
+/* Bloque decorativo que imita un editor de código */
+.editor {
+  flex: 0 1 420px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot-red { background: #ff5f57; }
+.dot-yellow { background: #febc2e; }
+.dot-green { background: #28c840; }
+
+.editor-file {
+  margin-left: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.editor pre {
+  padding: 1.1rem 1.25rem;
+  font: 0.82rem/1.7 var(--font-mono);
+  white-space: pre-wrap;
+}
+
+.kw { color: var(--kw); }
+.ty { color: var(--accent-2); }
+.st { color: var(--str); }
+.cm { color: var(--muted); }
+
+/* ---------- 7. Galería de imágenes (Flexbox) ---------- */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* 3 columnas en escritorio: (100% - 2 huecos) / 3 */
+.gallery-item {
+  position: relative;
+  flex: 0 0 calc((100% - 2rem) / 3);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+/* object-fit evita que la imagen se deforme */
+.gallery-item img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Texto superpuesto: oculto abajo y aparece al pasar el ratón o con el foco */
+.gallery-item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  color: #fff;
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+  pointer-events: none; /* los clics pasan al botón que amplía la imagen */
+}
+
+.gallery-item figcaption strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.gallery-item figcaption span {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-within img {
+  transform: scale(1.08);
+}
+
+.gallery-item:hover figcaption,
+.gallery-item:focus-within figcaption {
+  transform: translateY(0);
+}
+
+/* Botón invisible que cubre la imagen para abrirla ampliada (ampliación opcional) */
+.gallery-open {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+}
+
+/* Visor ampliado (<dialog>) */
+.lightbox {
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  max-width: min(900px, 92vw);
+  padding: 0;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.lightbox img {
+  width: 100%;
+  height: auto;
+}
+
+.lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+/* ---------- 8. Tabla ---------- */
+/* El contenedor permite desplazar la tabla en horizontal si no cabe */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.tech-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 600px;
+}
+
+.tech-table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.tech-table th,
+.tech-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.tech-table thead th {
+  background: var(--panel-2);
+  color: var(--accent-2);
+  font: 600 0.78rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Primera columna como cabecera de fila */
+.tech-table tbody th {
+  font-weight: 600;
+}
+
+/* Filas alternas para facilitar la lectura */
+.tech-table tbody tr:nth-child(even) {
+  background: var(--row-alt);
+}
+
+.tech-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.tech-table tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.tech-table tbody tr:last-child th,
+.tech-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font: 600 0.72rem var(--font-mono);
+  border: 1px solid currentColor;
+}
+
+.badge-done { color: var(--accent); }
+.badge-wip { color: var(--accent-2); }
+
+/* ---------- 9. Formulario de contacto ---------- */
+.notice {
+  border-left: 4px solid var(--accent-2);
+  background: var(--panel);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-bottom: 1.5rem;
+  font-size: 0.92rem;
+}
+
+.contact-form {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+/* Dos campos por fila en escritorio (Flexbox) */
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-row > .field {
+  flex: 1 1 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.req {
+  color: var(--error);
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* Estado con el foco */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Estado no válido: :user-invalid solo se aplica después de que el usuario
+   haya interactuado con el campo, así no aparece en rojo al cargar la página */
+.field input:user-invalid,
+.field select:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px var(--error-glow);
+}
+
+/* Mensaje de error que aparece debajo del campo no válido */
+.error-msg {
+  display: none;
+  font-size: 0.8rem;
+  color: var(--error);
+}
+
+.field :user-invalid ~ .error-msg {
+  display: block;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.check input {
+  margin-top: 0.3rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-result {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--accent);
+}
+
+/* ---------- 10. Media queries ---------- */
+
+/* Tableta (hasta 768px) */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  /* El menú se oculta y se abre con el botón hamburguesa */
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .site-header .container {
+    flex-wrap: wrap;
+  }
+
+  .main-nav {
+    display: none;
+    order: 3;
+    width: 100%;
+    padding-bottom: 0.75rem;
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  /* Menú vertical */
+  .main-nav ul {
+    flex-direction: column;
+  }
+
+  /* La portada pasa a una sola columna */
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .editor {
+    flex-basis: auto;
+  }
+
+  /* La barra lateral baja debajo del contenido principal */
+  .layout {
+    flex-direction: column;
+    align-items: stretch; /* el contenido ocupa todo el ancho y la tabla se desplaza dentro de su contenedor */
+  }
+
+  .layout > aside {
+    position: static;
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  /* Galería: 2 columnas */
+  .gallery-item {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+
+  .gallery-item img {
+    height: 200px;
+  }
+}
+
+/* Móvil (hasta 480px) */
+@media (max-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+  }
+
+  .page {
+    padding: 2rem 0 3rem;
+  }
+
+  /* Galería: 1 columna, imágenes algo más altas */
+  .gallery-item {
+    flex-basis: 100%;
+  }
+
+  .gallery-item img {
+    height: 220px;
+  }
+
+  /* En móvil el texto de la galería siempre es visible (no hay hover) */
+  .gallery-item figcaption {
+    transform: translateY(0);
+  }
+
+  /* Formulario: un campo por fila */
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-form {
+    padding: 1rem;
+  }
+
+  .btn-row .btn,
+  .form-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .site-footer .container {
+    flex-direction: column;
+  }
+}
+
+/* Respeta a los usuarios que prefieren menos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
